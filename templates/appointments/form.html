@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block title %}Appointment{% endblock %}
+
+{% block page_heading %}
+    {{ 'Edit' if item else 'New' }} appointment
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <form method="POST">
+
+        <!-- CSRF Protection -->
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <div class="row g-3">
+
+            <!-- Patient -->
+            <div class="col-md-6">
+                <label class="form-label" for="patient_id">
+                    Patient *
+                </label>
+
+                <select
+                    class="form-select"
+                    id="patient_id"
+                    name="patient_id"
+                    required
+                >
+                    <option value="">Select patient</option>
+
+                    {% for p in patients %}
+                        <option
+                            value="{{ p.id }}"
+                            {% if item and item.patient_id == p.id %}selected{% endif %}
+                        >
+                            {{ p.patient_number }} — {{ p.full_name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <!-- Appointment Date -->
+            <div class="col-md-3">
+                <label class="form-label" for="appointment_date">
+                    Date *
+                </label>
+
+                <input
+                    class="form-control"
+                    type="date"
+                    id="appointment_date"
+                    name="appointment_date"
+                    required
+                    value="{{ item.appointment_date.isoformat() if item and item.appointment_date else '' }}"
+                >
+            </div>
+
+            <!-- Appointment Time -->
+            <div class="col-md-3">
+                <label class="form-label" for="appointment_time">
+                    Time
+                </label>
+
+                <input
+                    class="form-control"
+                    type="time"
+                    id="appointment_time"
+                    name="appointment_time"
+                    value="{{ item.appointment_time.strftime('%H:%M') if item and item.appointment_time else '' }}"
+                >
+            </div>
+
+            <!-- Reason -->
+            <div class="col-md-6">
+                <label class="form-label" for="reason">
+                    Reason
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="reason"
+                    name="reason"
+                    maxlength="255"
+                    value="{{ item.reason if item and item.reason else '' }}"
+                    placeholder="Enter appointment reason"
+                >
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6">
+                <label class="form-label" for="status">
+                    Status
+                </label>
+
+                <select
+                    class="form-select"
+                    id="status"
+                    name="status"
+                >
+                    {% for s in ['Scheduled', 'Completed', 'Cancelled', 'No-show'] %}
+                        <option
+                            value="{{ s }}"
+                            {% if item and item.status == s %}
+                                selected
+                            {% elif not item and s == 'Scheduled' %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ s }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <a
+                class="btn btn-light"
+                href="{{ url_for('appointments') }}"
+            >
+                <i class="bi bi-arrow-left me-1"></i>
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                <i class="bi bi-check-lg me-1"></i>
+                {{ 'Update appointment' if item else 'Save appointment' }}
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

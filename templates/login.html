@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card">
+
+    <div class="auth-brand">
+        <span class="brand-icon">
+            <i class="bi bi-heart-pulse-fill"></i>
+        </span>
+        <span>ClinicCare</span>
+    </div>
+
+    <div class="auth-heading">Welcome back</div>
+
+    <p class="muted">
+        Sign in to access your clinic workspace.
+    </p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <!-- CSRF Protection -->
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <!-- Username -->
+        <label class="form-label" for="username">
+            Username
+        </label>
+
+        <input
+            class="form-control form-control-lg mb-3"
+            type="text"
+            id="username"
+            name="username"
+            required
+            autofocus
+            autocomplete="username"
+        >
+
+        <!-- Password -->
+        <label class="form-label" for="password">
+            Password
+        </label>
+
+        <input
+            class="form-control form-control-lg mb-4"
+            type="password"
+            id="password"
+            name="password"
+            required
+            autocomplete="current-password"
+        >
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+            Sign in
+            <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+
+    </form>
+
+    <p class="text-center mt-4 mb-0 muted">
+        New staff member?
+        <a href="{{ url_for('register') }}">Create an account</a>
+    </p>
+
+    <div class="security-note">
+        <i class="bi bi-shield-lock"></i>
+        Secure staff access · Role-based permissions
+    </div>
+
+</div>
+{% endblock %}

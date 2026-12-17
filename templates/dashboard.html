@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Banner -->
+<div class="welcome-banner">
+    <div>
+        <span class="welcome-label">YOUR CLINIC AT A GLANCE</span>
+
+        <h2>
+            Good day, {{ current_user.full_name.split()[0] }}.
+        </h2>
+
+        <p>Here’s what’s happening in your clinic today.</p>
+    </div>
+
+    <i class="bi bi-hospital"></i>
+</div>
+
+<!-- Dashboard Statistics -->
+<div class="row g-3 mt-1">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <span>Registered patients</span>
+            <strong>{{ patient_count }}</strong>
+            <small>Patient profiles</small>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="bi bi-calendar2-check"></i>
+            </div>
+
+            <span>Appointments</span>
+            <strong>{{ appointment_count }}</strong>
+            <small>All scheduled visits</small>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-clipboard2-pulse"></i>
+            </div>
+
+            <span>Medical records</span>
+            <strong>{{ record_count }}</strong>
+            <small>Clinical entries</small>
+        </div>
+    </div>
+
+    {% if current_user.role == 'admin' %}
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+
+                <span>Staff accounts</span>
+                <strong>{{ user_count }}</strong>
+                <small>Registered users</small>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- Upcoming Appointments -->
+<div class="section-head mt-4">
+
+    <div>
+        <h3>Upcoming appointments</h3>
+        <p>Latest scheduled clinic visits</p>
+    </div>
+
+    <a class="btn btn-outline-primary"
+       href="{{ url_for('appointments') }}">
+        View all
+        <i class="bi bi-arrow-up-right"></i>
+    </a>
+
+</div>
+
+<!-- Appointments Table -->
+<div class="table-card">
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for a in upcoming %}
+
+                    <tr>
+
+                        <td>
+                            <b>{{ a.patient.full_name }}</b>
+
+                            <small class="d-block muted">
+                                {{ a.patient.patient_number }}
+                            </small>
+                        </td>
+
+                        <td>
+                            {{ a.appointment_date.strftime('%b %d, %Y') }}
+                        </td>
+
+                        <td>
+                            {{ a.appointment_time or '—' }}
+                        </td>
+
+                        <td>
+                            {{ a.reason or '—' }}
+                        </td>
+
+                        <td>
+                            <span class="status-pill">
+                                {{ a.status }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No appointments yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create account{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card">
+
+    <div class="auth-brand">
+        <span class="brand-icon">
+            <i class="bi bi-heart-pulse-fill"></i>
+        </span>
+        <span>ClinicCare</span>
+    </div>
+
+    <div class="auth-heading">Create staff account</div>
+
+    <p class="muted">
+        Public registration is assigned the Clerk role.
+        An administrator can create Doctor and Admin accounts.
+    </p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <!-- CSRF Protection -->
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <!-- Full Name -->
+        <label class="form-label" for="full_name">
+            Full name
+        </label>
+        <input
+            class="form-control mb-3"
+            type="text"
+            id="full_name"
+            name="full_name"
+            required
+            autocomplete="name"
+        >
+
+        <!-- Username -->
+        <label class="form-label" for="username">
+            Username
+        </label>
+        <input
+            class="form-control mb-3"
+            type="text"
+            id="username"
+            name="username"
+            required
+            autocomplete="username"
+        >
+
+        <!-- Email -->
+        <label class="form-label" for="email">
+            Email (optional)
+        </label>
+        <input
+            class="form-control mb-3"
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+        >
+
+        <!-- Password -->
+        <label class="form-label" for="password">
+            Password
+        </label>
+        <input
+            class="form-control mb-3"
+            type="password"
+            id="password"
+            name="password"
+            minlength="10"
+            required
+            autocomplete="new-password"
+        >
+
+        <!-- Confirm Password -->
+        <label class="form-label" for="confirm_password">
+            Confirm password
+        </label>
+        <input
+            class="form-control mb-4"
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            minlength="10"
+            required
+            autocomplete="new-password"
+        >
+
+        <!-- Submit -->
+        <button
+            type="submit"
+            class="btn btn-primary w-100 btn-lg"
+        >
+            Create account
+        </button>
+
+    </form>
+
+    <p class="text-center mt-4 mb-0 muted">
+        <a href="{{ url_for('login') }}">
+            Back to sign in
+        </a>
+    </p>
+
+</div>
+{% endblock %}

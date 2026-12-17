@@ -1,0 +1,167 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create staff account{% endblock %}
+{% block page_heading %}Create staff account{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <form method="POST" autocomplete="off">
+
+        <!-- CSRF Protection -->
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <div class="row g-3">
+
+            <!-- Full Name -->
+            <div class="col-md-6">
+
+                <label class="form-label" for="full_name">
+                    Full name *
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter full name"
+                    maxlength="150"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+            <!-- Username -->
+            <div class="col-md-6">
+
+                <label class="form-label" for="username">
+                    Username *
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter username"
+                    maxlength="80"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+
+                <label class="form-label" for="email">
+                    Email
+                </label>
+
+                <input
+                    class="form-control"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter email address"
+                    maxlength="150"
+                    autocomplete="email"
+                >
+
+            </div>
+
+            <!-- Temporary Password -->
+            <div class="col-md-6">
+
+                <label class="form-label" for="password">
+                    Temporary password *
+                </label>
+
+                <input
+                    class="form-control"
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 10 characters"
+                    minlength="10"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <small class="text-muted">
+                    Use a temporary password and require the staff member
+                    to change it after their first login.
+                </small>
+
+            </div>
+
+            <!-- Role -->
+            <div class="col-md-6">
+
+                <label class="form-label" for="role">
+                    Account role *
+                </label>
+
+                <select
+                    class="form-select"
+                    id="role"
+                    name="role"
+                    required
+                >
+
+                    <option value="clerk" selected>
+                        Clerk
+                    </option>
+
+                    <option value="doctor">
+                        Doctor
+                    </option>
+
+                    <option value="admin">
+                        Administrator
+                    </option>
+
+                </select>
+
+                <small class="text-muted">
+                    Assign only the permissions required for the staff member's duties.
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <a
+                class="btn btn-light"
+                href="{{ url_for('users') }}"
+            >
+                <i class="bi bi-arrow-left me-1"></i>
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                <i class="bi bi-person-plus me-1"></i>
+                Create account
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

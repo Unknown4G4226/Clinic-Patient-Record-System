@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Staff accounts{% endblock %}
+{% block page_heading %}Staff accounts{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="section-head">
+    <div>
+        <h3>Team access</h3>
+        <p>Create staff accounts and manage access status.</p>
+    </div>
+
+    {% if current_user.role == 'admin' %}
+        <a class="btn btn-primary" href="{{ url_for('user_new') }}">
+            <i class="bi bi-person-plus me-1"></i>
+            Create account
+        </a>
+    {% endif %}
+</div>
+
+<!-- Staff Accounts Table -->
+<div class="table-card">
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for u in users %}
+
+                    <tr>
+
+                        <!-- Full Name -->
+                        <td>
+                            <div class="person-cell">
+                                <span class="avatar soft">
+                                    {{ u.full_name[:1]|upper if u.full_name else '?' }}
+                                </span>
+
+                                <b>{{ u.full_name }}</b>
+                            </div>
+                        </td>
+
+                        <!-- Username -->
+                        <td>
+                            {{ u.username }}
+                        </td>
+
+                        <!-- Email -->
+                        <td>
+                            {{ u.email or '—' }}
+                        </td>
+
+                        <!-- Role -->
+                        <td>
+                            <span class="status-pill">
+                                {{ u.role|title }}
+                            </span>
+                        </td>
+
+                        <!-- Account Status -->
+                        <td>
+                            {% if u.is_active %}
+                                <span class="badge bg-success-subtle text-success">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Actions -->
+                        <td class="text-end">
+
+                            {% if current_user.role == 'admin' and u.id != current_user.id %}
+
+                                <form
+                                    class="d-inline"
+                                    method="POST"
+                                    action="{{ url_for('user_toggle', user_id=u.id) }}"
+                                    data-confirm="Change this account's active status?"
+                                >
+
+                                    <!-- CSRF Protection -->
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm {{ 'btn-outline-danger' if u.is_active else 'btn-outline-success' }}"
+                                    >
+                                        {% if u.is_active %}
+                                            <i class="bi bi-person-x me-1"></i>
+                                            Deactivate
+                                        {% else %}
+                                            <i class="bi bi-person-check me-1"></i>
+                                            Activate
+                                        {% endif %}
+                                    </button>
+
+                                </form>
+
+                            {% elif u.id == current_user.id %}
+
+                                <span class="text-muted small">
+                                    Current account
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No staff accounts found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

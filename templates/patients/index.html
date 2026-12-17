@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+
+{% block title %}Patients{% endblock %}
+{% block page_heading %}Patients{% endblock %}
+
+{% block content %}
+
+<div class="section-head">
+    <div>
+        <h3>Patient directory</h3>
+        <p>Manage registered patient profiles.</p>
+    </div>
+
+    {% if current_user.role in ['admin', 'clerk'] %}
+        <a class="btn btn-primary" href="{{ url_for('patient_new') }}">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add patient
+        </a>
+    {% endif %}
+</div>
+
+<!-- Patient Search -->
+<form
+    class="search-bar mb-3"
+    method="GET"
+    action="{{ url_for('patients') }}"
+>
+    <i class="bi bi-search"></i>
+
+    <input
+        type="search"
+        name="q"
+        value="{{ q|default('', true) }}"
+        placeholder="Search name, patient number, or contact"
+        aria-label="Search patients"
+    >
+
+    <button type="submit" class="btn btn-outline-primary">
+        Search
+    </button>
+
+    {% if q %}
+        <a href="{{ url_for('patients') }}"
+           class="btn btn-outline-secondary">
+            Clear
+        </a>
+    {% endif %}
+</form>
+
+<!-- Patient Table -->
+<div class="table-card">
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Patient no.</th>
+                    <th>Sex</th>
+                    <th>Birth date</th>
+                    <th>Contact</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for p in patients %}
+
+                    <tr>
+
+                        <td>
+                            <div class="person-cell">
+                                <span class="avatar soft">
+                                    {{ p.first_name[:1]|upper if p.first_name else '?' }}
+                                </span>
+
+                                <b>{{ p.full_name }}</b>
+                            </div>
+                        </td>
+
+                        <td>{{ p.patient_number }}</td>
+
+                        <td>{{ p.sex or '—' }}</td>
+
+                        <td>
+                            {{ p.birth_date.strftime('%b %d, %Y') if p.birth_date else '—' }}
+                        </td>
+
+                        <td>{{ p.contact_number or '—' }}</td>
+
+                        <td class="text-end">
+                            <a
+                                class="btn btn-sm btn-light"
+                                href="{{ url_for('patient_detail', patient_id=p.id) }}"
+                            >
+                                View
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No matching patients found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

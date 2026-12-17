@@ -1,0 +1,20 @@
+
+{% extends 'base.html' %}
+
+{% block page_heading %}
+    Access denied
+{% endblock %}
+
+{% block content %}
+    <div class="form-card">
+        <h3>You don't have permission to view this page.</h3>
+
+        <p class="muted">
+            Ask an administrator if you believe you need access.
+        </p>
+
+        <a class="btn btn-primary" href="{{ url_for('dashboard') }}">
+            Return to dashboard
+        </a>
+    </div>
+{% endblock %}

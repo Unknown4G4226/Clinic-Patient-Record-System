@@ -1,0 +1,185 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ heading }}{% endblock %}
+
+{% block page_heading %}{{ heading }}{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <form method="POST">
+
+        <!-- CSRF Protection -->
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <div class="form-section-title">
+            Personal information
+        </div>
+
+        <div class="row g-3">
+
+            <!-- Patient Number -->
+            <div class="col-md-4">
+                <label class="form-label" for="patient_number">
+                    Patient number *
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="patient_number"
+                    name="patient_number"
+                    required
+                    value="{{ patient.patient_number if patient else '' }}"
+                >
+            </div>
+
+            <!-- First Name -->
+            <div class="col-md-4">
+                <label class="form-label" for="first_name">
+                    First name *
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="first_name"
+                    name="first_name"
+                    required
+                    value="{{ patient.first_name if patient else '' }}"
+                >
+            </div>
+
+            <!-- Middle Name -->
+            <div class="col-md-4">
+                <label class="form-label" for="middle_name">
+                    Middle name
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="middle_name"
+                    name="middle_name"
+                    value="{{ patient.middle_name if patient else '' }}"
+                >
+            </div>
+
+            <!-- Last Name -->
+            <div class="col-md-4">
+                <label class="form-label" for="last_name">
+                    Last name *
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="last_name"
+                    name="last_name"
+                    required
+                    value="{{ patient.last_name if patient else '' }}"
+                >
+            </div>
+
+            <!-- Sex -->
+            <div class="col-md-4">
+                <label class="form-label" for="sex">
+                    Sex
+                </label>
+
+                <select
+                    class="form-select"
+                    id="sex"
+                    name="sex"
+                >
+                    <option value="">Select</option>
+
+                    {% for s in ['Female', 'Male', 'Other'] %}
+                    <option
+                        value="{{ s }}"
+                        {% if patient and patient.sex == s %}selected{% endif %}
+                    >
+                        {{ s }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <!-- Birth Date -->
+            <div class="col-md-4">
+                <label class="form-label" for="birth_date">
+                    Birth date
+                </label>
+
+                <input
+                    class="form-control"
+                    type="date"
+                    id="birth_date"
+                    name="birth_date"
+                    value="{{ patient.birth_date.isoformat() if patient and patient.birth_date else '' }}"
+                >
+            </div>
+
+            <!-- Contact Number -->
+            <div class="col-md-6">
+                <label class="form-label" for="contact_number">
+                    Contact number
+                </label>
+
+                <input
+                    class="form-control"
+                    type="tel"
+                    id="contact_number"
+                    name="contact_number"
+                    value="{{ patient.contact_number if patient else '' }}"
+                >
+            </div>
+
+            <!-- Address -->
+            <div class="col-md-6">
+                <label class="form-label" for="address">
+                    Address
+                </label>
+
+                <input
+                    class="form-control"
+                    type="text"
+                    id="address"
+                    name="address"
+                    value="{{ patient.address if patient else '' }}"
+                >
+            </div>
+
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+            <a
+                class="btn btn-light"
+                href="{{ url_for('patients') }}"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Save patient
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
