@@ -121,6 +121,18 @@
 
                                 </form>
 
+                                <form
+                                    class="d-inline"
+                                    method="POST"
+                                    action="{{ url_for('user_delete', user_id=u.id) }}"
+                                    data-confirm="Permanently delete {{ u.full_name }}'s account? Clinical records will be retained."
+                                >
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash me-1"></i>Delete
+                                    </button>
+                                </form>
+
                             {% elif u.id == current_user.id %}
 
                                 <span class="text-muted small">

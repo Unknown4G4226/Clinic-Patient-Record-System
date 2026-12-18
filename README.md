@@ -12,7 +12,7 @@ A Flask + MySQL clinic management starter with responsive Bootstrap UI, CRUD wor
 | View/manage appointments | Yes | Yes | View only |
 | View/create/edit medical records | Yes | No | Yes |
 | Delete medical records | Yes | No | No |
-| Manage staff accounts and roles | Yes | No | No |
+| Manage staff accounts and roles | Yes | No | No |\n| Delete staff accounts (not self / not last active admin) | Yes | No | No |
 
 Public registration always creates a **Clerk** account. This is intentional: users must not be able to self-assign administrator or doctor privileges. An administrator creates Doctor/Admin accounts from **Staff accounts**.
 
@@ -65,6 +65,31 @@ python app.py
 6. Browse to `http://127.0.0.1:5000`. phpMyAdmin is for managing the database; the Flask website runs on its own development server.
 
 **Do not use the XAMPP `root` account with an empty password for an internet-facing or production deployment.** Create a dedicated database user as above. XAMPP is suitable for local development, not a production hosting configuration.
+
+## Course-project database requirements
+
+The database design is exactly five tables: `users`, `patients`, `appointments`,
+`medical_records`, and `clinic_services`. Every table has at least 10 columns,
+primary keys, and appropriate foreign-key relationships. Naming uses `snake_case`.
+Use `schema.sql` to create the schema, then run `python seed_demo.py` to insert
+10 synthetic sample rows per table (within the required 10–15 range).
+
+The sample accounts use the password `ClinicDemo!2026`; usernames are
+`demo_staff_1` through `demo_staff_10`. The first account is an administrator.
+These are classroom-only credentials and must be changed/removed before any real use.
+
+**Important:** `db.create_all()` creates missing tables but does not alter existing
+tables. For this revised schema, use a fresh empty `clinic_db` database or apply
+proper migrations before running the revised application.
+
+## Admin account deletion
+
+In **Staff accounts**, administrators can permanently delete another staff account.
+The currently signed-in administrator cannot delete their own account, and the
+last active administrator is protected. Medical records remain in the database:
+their `author_id` is set to `NULL`, and appointments assigned to the deleted doctor
+have `assigned_doctor_id` set to `NULL`. Deletion is a CSRF-protected POST action
+with a confirmation prompt.
 
 ## 1. Requirements
 

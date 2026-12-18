@@ -18,7 +18,7 @@ def create_app():
     login_manager.login_view = "login"
     login_manager.login_message_category = "warning"
 
-    from models import User, Patient, Appointment, MedicalRecord
+    from models import User, Patient, Appointment, MedicalRecord, ClinicService
 
     @login_manager.user_loader
     def load_user(user_id):
@@ -282,6 +282,28 @@ def create_app():
                 user.set_password(password); db.session.add(user); db.session.commit()
                 flash("Staff account created.", "success"); return redirect(url_for("users"))
         return render_template("users/form.html")
+
+    @app.post("/users/<int:user_id>/delete")
+    @roles_required("admin")
+    def user_delete(user_id):
+        user = db.get_or_404(User, user_id)
+        if user.id == current_user.id:
+            flash("You cannot delete the account you are currently using.", "warning")
+            return redirect(url_for("users"))
+        if user.role == "admin" and User.query.filter_by(role="admin", is_active=True).count() <= 1:
+            flash("The last active administrator cannot be deleted.", "warning")
+            return redirect(url_for("users"))
+        # Preserve clinical history while removing the staff account.
+        MedicalRecord.query.filter_by(author_id=user.id).update(
+            {MedicalRecord.author_id: None}, synchronize_session=False
+        )
+        Appointment.query.filter_by(assigned_doctor_id=user.id).update(
+            {Appointment.assigned_doctor_id: None}, synchronize_session=False
+        )
+        db.session.delete(user)
+        db.session.commit()
+        flash("Staff account deleted. Existing clinical records were retained.", "success")
+        return redirect(url_for("users"))
 
     @app.post("/users/<int:user_id>/toggle")
     @roles_required("admin")
